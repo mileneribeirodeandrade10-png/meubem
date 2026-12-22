@@ -1,0 +1,212 @@
+
+/* CONFIGURAÇÃO GERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    font-family: Georgia, serif;
+}
+
+/* ÁREA PRINCIPAL */
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BUQUÊ */
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    filter:
+        drop-shadow(0 0 5px rgba(52, 132, 54, 0.673))
+        drop-shadow(0 0 12px rgba(255, 80, 160, 0.2));
+
+    animation: brilhoBuque 3s ease-in-out infinite alternate;
+}
+
+@keyframes brilhoBuque {
+    from {
+        filter:
+            drop-shadow(0 0 5px rgba(255, 120, 190, 0.2))
+            drop-shadow(0 0 12px rgba(255, 80, 160, 0.15));
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 12px rgba(255, 120, 190, 0.5))
+            drop-shadow(0 0 25px rgba(255, 80, 160, 0.35));
+    }
+}
+
+/* FOTO E DEDICATÓRIA */
+#dedicatoria {
+    position: fixed;
+    top: 68%;
+    left: calc(50% + 180px);
+    transform: translateY(-50%);
+    width: 210px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+
+    z-index: 20;
+}
+
+#fotoCasal {
+    display: block;
+    width: 200px;
+    height: 250px;
+    object-fit: contain;
+
+    border: none;
+    border-radius: 0;
+
+    filter:
+        drop-shadow(0 0 6px #a7ff8a)
+        drop-shadow(0 0 14px #4fff69)
+        drop-shadow(0 0 25px #165cff);
+
+    animation: aparecerFoto 2s ease forwards;
+}
+
+@keyframes aparecerFoto {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter:
+            drop-shadow(0 0 6px #a7ff8a)
+            drop-shadow(0 0 14px #4fff69)
+            drop-shadow(0 0 25px #165cff);
+    }
+}
+
+/* FRASE */
+#dedicatoria p {
+    color: #ffc1e1;
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 25px;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1.5;
+
+    text-shadow:
+        0 0 5px #a7ff8a,
+        0 0 12px #000000,
+        0 0 25px #165cff;
+
+    animation: aparecerFrase 2s ease forwards;
+    animation-delay: 1s;
+    opacity: 0;
+}
+
+@keyframes aparecerFrase {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        text-shadow: 0 0 0 transparent;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow:
+            0 0 5px #a7ff8a,
+            0 0 12px #000,
+            0 0 25px #165cff;
+    }
+}
+
+/* PARTÍCULAS FLUTUANTES */
+.particula {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 30;
+    animation: flutuar linear infinite;
+    opacity: 0;
+}
+
+@keyframes flutuar {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    85% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* GALERIA DE FOTOS */
+#galeria {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.polaroid {
+    position: absolute;
+    width: 105px;
+    height: 130px;
+    object-fit: cover;
+    padding: 6px 6px 18px;
+    background: white;
+    box-shadow: 0 0 12px rgba(255, 120, 190, 0.4);
+}
+
+#galeria .foto1 {
+    top: 10%;
+    left: 5%;
+    transform: rotate(-14deg);
+}
+
+#galeria .foto2 {
+    top: 25%;
+    right: 5%;
+    transform: rotate(12deg);
+}
+
+#galeria .foto3 {
+    bottom: 8%;
+    left: 8%;
+    transform: rotate(10deg);
+}
+
+#galeria .foto4 {
+    bottom: 12%;
+    right: 10%;
+    transform: rotate(-12deg);
+}
+
